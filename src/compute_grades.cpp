@@ -78,3 +78,37 @@ void Student::compute_grade() {
     compute_quiz_avg();
     compute_course_score();
 }
+
+void Student::validate() const {
+    auto check_score = [](int score) {
+        if (score < 0 || score > 100) {
+            throw domain_error(
+                "Error: invalid percentage " + to_string(score)
+            );
+        }
+    };
+
+	for_each(quiz.begin(), quiz.end(), check_score);
+
+    for_each(hw.begin(), hw.end(), check_score);
+
+    check_score(final_score);
+}
+
+
+strong_ordering Student::operator<=>(const Student& other) const {
+	if (last_name != other.last_name) {
+        return last_name <=> other.last_name;
+    }
+
+    return first_name <=> other.first_name;
+
+}
+
+bool Student::operator==(const Student& other) const {
+
+	return last_name == other.last_name && first_name == other.first_name;
+
+}
+
+
