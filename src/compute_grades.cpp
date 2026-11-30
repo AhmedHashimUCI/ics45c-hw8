@@ -170,6 +170,10 @@ ostream& operator<<(ostream& out, Student& s){
 
 }
 
+
+
+
+//GRADEBOOK
 void Gradebook::compute_grades(){
 
 	for_each(students.begin(), students.end(), [](Student& s){ s.compute_grade(); });
@@ -189,3 +193,22 @@ void Gradebook::sort() {
 }
 
 
+istream& operator>>(istream& in, Gradebook& b){
+
+	b.students.clear();
+
+	copy(istream_iterator<Student>{in}, stream_iterator<Student>{}, back_inserter(b.students));
+
+
+	return in;
+
+}
+
+ostream& operator<<(ostream& out, Gradebook& b){
+
+	copy(b.students.begin(), b.students.end(), ostream_iterator<Student>{out});
+
+	return out;
+
+
+}
