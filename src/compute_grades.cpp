@@ -169,3 +169,23 @@ ostream& operator<<(ostream& out, Student& s){
 	return out;
 
 }
+
+void Gradebook::compute_grades(){
+
+	for_each(students.begin(), students.end(), [](Student& s){ s.compute_grade(); });
+
+}
+
+void Gradebook::validate() const {
+	
+	for_each(students.begin(), students.end(), [](const Student& s){ s.validate(); });
+
+}
+
+
+void Gradebook::sort() {
+	std::sort(students.begin(), students.end());
+
+}
+
+
