@@ -112,3 +112,60 @@ bool Student::operator==(const Student& other) const {
 }
 
 
+istream& operator>>(istream& in, Studengt& s){
+	s = Student();
+	string line;
+	
+	while(getline(in, line) && !line.empty()){
+
+		istringstream iss(line);
+		string keyword;
+		iss >> keyword;
+
+		if (keyword == "Name") {
+            iss >> s.first_name;
+            getline(iss >> ws, s.last_name);
+        }
+
+        else if (keyword == "Quiz") {
+            copy(istream_iterator<int>{iss},
+                 istream_iterator<int>{},
+                 back_inserter(s.quiz));
+        }
+
+        else if (keyword == "HW") {
+            copy(istream_iterator<int>{iss},
+                 istream_iterator<int>{},
+                 back_inserter(s.hw));
+        }
+
+        else if (keyword == "Final") {
+            iss >> s.final_score;
+        }
+    }
+
+	return in;
+
+}
+
+ostream& operator<<(ostream& out, Student& s){
+
+	out << left;
+
+	out << setw(8) << "Name:" << s.first_name << " " << s.last_name << endl;
+
+    out << setw(8) << "HW Ave:" << s.hw_avg << endl;
+
+    out << setw(8) << "QZ Ave:" << s.quiz_avg << endl;
+
+    out << setw(8) << "Final:" << s.final_score << endl;
+
+    out << setw(8) << "Total:" << s.course_score << endl;
+
+    out << setw(8) << "Grade:" << s.course_grade << endl;
+
+    out << endl;
+	
+	return out;
+
+}
