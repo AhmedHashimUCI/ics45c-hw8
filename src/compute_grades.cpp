@@ -113,12 +113,12 @@ bool Student::operator==(const Student& other) const {
 
 
 istream& operator>>(istream& in, Student& s){
-	s = Student();
+	s = Student{};
 	string line;
 	
 	while(getline(in, line) && !line.empty()){
 
-		istringstream iss(line);
+		istringstream iss{line};
 		string keyword;
 		iss >> keyword;
 
@@ -164,7 +164,7 @@ ostream& operator<<(ostream& out, const Student& s){
 
     out << setw(8) << "Grade:" << s.course_grade << endl;
 
-    out << endl;
+   
 	
 	return out;
 
@@ -206,7 +206,7 @@ istream& operator>>(istream& in, Gradebook& b){
 
 ostream& operator<<(ostream& out, const Gradebook& b){
 
-	copy(b.students.begin(), b.students.end(), ostream_iterator<Student>{out});
+	copy(b.students.begin(), b.students.end(), ostream_iterator<Student>{out, "\n"});
 
 	return out;
 
