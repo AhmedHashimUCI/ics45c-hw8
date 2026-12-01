@@ -26,7 +26,7 @@ void Student::compute_hw_avg(){
 
 void Student::compute_quiz_avg(){
 	if(quiz.empty()){
-		quiz.avg = 0.0;
+		quiz_avg = 0.0;
 	} else if (quiz.size() == 1){
 		quiz_avg = quiz.front();
 
@@ -43,7 +43,7 @@ void Student::compute_quiz_avg(){
 }
 
 void Student::compute_course_score(){
-	course_socre = round(hw_avg * 0.30 + quiz_avg * 0.40 + final_score * 0.30);
+	course_score = round(hw_avg * 0.30 + quiz_avg * 0.40 + final_score * 0.30);
 
 	 if (course_score >= 97)
         course_grade = "A+";
@@ -112,7 +112,7 @@ bool Student::operator==(const Student& other) const {
 }
 
 
-istream& operator>>(istream& in, Studengt& s){
+istream& operator>>(istream& in, Student& s){
 	s = Student();
 	string line;
 	
@@ -148,7 +148,7 @@ istream& operator>>(istream& in, Studengt& s){
 
 }
 
-ostream& operator<<(ostream& out, Student& s){
+ostream& operator<<(ostream& out, const Student& s){
 
 	out << left;
 
@@ -197,14 +197,14 @@ istream& operator>>(istream& in, Gradebook& b){
 
 	b.students.clear();
 
-	copy(istream_iterator<Student>{in}, stream_iterator<Student>{}, back_inserter(b.students));
+	copy(istream_iterator<Student>{in}, istream_iterator<Student>{}, back_inserter(b.students));
 
 
 	return in;
 
 }
 
-ostream& operator<<(ostream& out, Gradebook& b){
+ostream& operator<<(ostream& out, const Gradebook& b){
 
 	copy(b.students.begin(), b.students.end(), ostream_iterator<Student>{out});
 

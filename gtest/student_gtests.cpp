@@ -14,7 +14,7 @@
 #include <string>
 
 #include "process_numbers.hpp"
-
+#include "compute_grades.hpp"
 using namespace std;
 
 TEST(ProcessNumbersTests, EvensAreWrittenOneToALine) {
@@ -125,3 +125,5 @@ TEST(ProcessNumbersTests, SingleOdd) {
 
     EXPECT_EQ(evens.str(), "");
 }
+
+
